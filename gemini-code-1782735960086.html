@@ -1,0 +1,507 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>마이크로소프트 윈도우 통합 다운로드 센터 (1998)</title>
+    <style>
+        body { 
+            background-color: #008080; /* 윈도우 98 기본 바탕화면 색상 */
+            font-family: "Gulim", "돋움", "MS Sans Serif", Arial, sans-serif; 
+            font-size: 12px; 
+            color: #000000; 
+            margin: 0;
+            padding: 10px;
+        }
+        a { color: #0000FF; text-decoration: underline; cursor: pointer; }
+        a:visited { color: #800080; }
+        
+        /* 메인 콘텐츠 창 넓이 확장 및 중앙 정렬 */
+        .content-table { 
+            border-collapse: collapse; 
+            border: 2px outset #FFFFFF; 
+            background-color: #FFFFFF; 
+            width: 1050px; /* 창 넓이를 넓게 수정 */
+            margin: 0 auto; 
+        }
+        td, th { padding: 8px; border: 1px solid #C0C0C0; text-align: left; }
+        th { background-color: #000080; color: #FFFFFF; font-weight: bold; }
+        
+        .header { 
+            background-color: #000080; 
+            color: #FFFFFF; 
+            padding: 10px; 
+            font-weight: bold; 
+            font-size: 14px; 
+        }
+        
+        .sidebar { 
+            background-color: #E0E0E0; 
+            width: 180px; /* 사이드바도 살짝 넓힘 */
+            vertical-align: top; 
+        }
+        
+        .serial-box {
+            font-family: "Courier New", monospace;
+            background-color: #F0F0F0;
+            padding: 2px 5px;
+            border: 1px inset #FFFFFF;
+            font-weight: bold;
+        }
+
+        /* 고전 폼 스타일 */
+        input[type="text"], input[type="password"], textarea {
+            border: 2px inset #FFFFFF;
+            background-color: #FFFFFF;
+            font-family: "Gulim", "돋움";
+            font-size: 12px;
+            padding: 3px;
+        }
+        input[type="button"], input[type="submit"] {
+            border: 2px outset #FFFFFF;
+            background-color: #C0C0C0;
+            font-family: "Gulim", "돋움";
+            font-size: 12px;
+            padding: 2px 10px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        input[type="button"]:active, input[type="submit"]:active {
+            border: 2px inset #FFFFFF;
+        }
+
+        /* 섹션 제어 */
+        .page-section { display: none; }
+        .active-section { display: block; }
+
+        /* 게시판 스타일 */
+        .board-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        .board-table th { background-color: #808080; color: white; text-align: center; }
+        .board-table td { text-align: center; border: 1px solid #C0C0C0; }
+        .text-left { text-align: left !important; padding-left: 10px; }
+
+        /* 채널 가이드 (양쪽 배너) 스타일 */
+        .channel-bar {
+            width: 110px;
+            border: 2px outset #FFFFFF;
+            background-color: #C0C0C0;
+            margin: 0 auto;
+        }
+        .channel-title {
+            height: 18px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 2px;
+        }
+        .channel-close {
+            border: 1px outset #FFFFFF;
+            width: 14px; height: 14px;
+            font-size: 10px; text-align: center; line-height: 12px; cursor: pointer; background: #C0C0C0; font-weight: bold; font-family: "MS Sans Serif";
+        }
+        .channel-close:active { border: 1px inset #FFFFFF; }
+        .channel-content {
+            background-color: #000000;
+            padding: 2px;
+            text-align: center;
+        }
+        .ch-item {
+            margin-bottom: 2px; border: 1px solid #555; height: 40px; 
+            display: flex; align-items: center; justify-content: center; flex-direction: column;
+            font-family: "Arial", "돋움", sans-serif; cursor: pointer;
+        }
+        .ch-title { background: #000; color: #FFF; height: 35px; text-align: left; padding-left: 5px; font-size: 11px; line-height: 12px; font-weight: bold;}
+        .ch-eduland { background: #FFCC00; color: #000; font-weight: bold; font-size: 14px; }
+        .ch-news21 { background: #000; color: #FFF; font-weight: bold; font-size: 14px; letter-spacing: -1px; }
+        .ch-et { background: #FFA500; color: #FFF; font-weight: bold; font-size: 10px; }
+        .ch-chosun { background: #000080; color: #FFF; font-family: "명조", serif; font-size: 14px; font-weight: bold; }
+        .ch-joongang { background: #FFF; color: #000; font-family: "명조", serif; font-size: 12px; font-weight: bold; }
+        .ch-sbs { background: #000080; color: #FFF; font-weight: bold; font-size: 14px; }
+        .ch-nownuri { background: #0000CC; color: #FFF; font-style: italic; font-weight: bold; font-size: 14px;}
+        .ch-netsgo { background: #004400; color: #FFF; font-weight: bold; font-size: 12px;}
+        .ch-chollian { background: #FFF; color: #000; border-left: 15px solid #CC0000; font-family: "명조", serif; font-size: 12px; font-weight: bold;}
+    </style>
+
+    <script type="text/javascript">
+        function showPage(sectionId) {
+            var sections = document.getElementsByClassName('page-section');
+            for (var i = 0; i < sections.length; i++) {
+                sections[i].className = 'page-section';
+            }
+            document.getElementById(sectionId).className = 'page-section active-section';
+        }
+
+        // --- 회원관리 (로그인 / 회원가입) ---
+        function getUsersData() {
+            var data = localStorage.getItem('win_archive_users');
+            return data ? JSON.parse(data) : [];
+        }
+
+        function registerUser() {
+            var id = document.getElementById('s_id').value;
+            var pw = document.getElementById('s_pw').value;
+            var pwConfirm = document.getElementById('s_pw_confirm').value;
+            var email = document.getElementById('s_email').value;
+            var errorDiv = document.getElementById('signup-error');
+
+            errorDiv.innerText = '';
+
+            if(!id || !pw || !pwConfirm || !email) {
+                alert("모든 항목을 입력해주세요!");
+                return;
+            }
+
+            if(pw !== pwConfirm) {
+                errorDiv.innerText = "올바르지않은 비밀번호";
+                return;
+            }
+
+            var users = getUsersData();
+            var exists = users.find(function(u) { return u.id === id; });
+            if(exists) {
+                alert("이미 존재하는 아이디입니다!");
+                return;
+            }
+
+            users.push({id: id, pw: pw, email: email});
+            localStorage.setItem('win_archive_users', JSON.stringify(users));
+
+            alert("회원가입이 완료되었습니다!");
+            
+            document.getElementById('s_id').value = '';
+            document.getElementById('s_pw').value = '';
+            document.getElementById('s_pw_confirm').value = '';
+            document.getElementById('s_email').value = '';
+
+            showPage('sec-archive');
+        }
+
+        function loginUser() {
+            var id = document.getElementById('l_id').value;
+            var pw = document.getElementById('l_pw').value;
+
+            if(!id || id === '아이디' || !pw || pw === '비밀번호') {
+                alert("올바르지않는 아이디 또는 비밀번호");
+                return;
+            }
+
+            var users = getUsersData();
+            var user = users.find(function(u) { return u.id === id && u.pw === pw; });
+
+            if(user) {
+                alert(id + "님 환영합니다! 로그인에 성공했습니다.");
+                
+                // 로그인 UI 전환
+                document.getElementById('login-form-area').style.display = 'none';
+                document.getElementById('logged-in-area').style.display = 'block';
+                document.getElementById('logged-in-id').innerText = id;
+            } else {
+                alert("올바르지않는 아이디 또는 비밀번호");
+            }
+        }
+
+        function logoutUser() {
+            // 폼 초기화
+            document.getElementById('l_id').value = '아이디';
+            document.getElementById('l_pw').type = 'text';
+            document.getElementById('l_pw').value = '비밀번호';
+            
+            // 로그아웃 UI 전환
+            document.getElementById('logged-in-area').style.display = 'none';
+            document.getElementById('login-form-area').style.display = 'block';
+            
+            // 초기화면(아카이브)으로 이동
+            showPage('sec-archive');
+        }
+
+        // --- 텍스트 박스 포커스 제어 ---
+        function onIdFocus(el) { if(el.value=='아이디') el.value=''; }
+        function onIdBlur(el) { if(el.value=='') el.value='아이디'; }
+        function onPwFocus(el) { el.type='password'; if(el.value=='비밀번호') el.value=''; }
+        function onPwBlur(el) { if(el.value=='') { el.type='text'; el.value='비밀번호'; } }
+
+        // --- 게시판 자바스크립트 ---
+        function getBoardData() {
+            var data = localStorage.getItem('win_archive_board');
+            return data ? JSON.parse(data) : [{no: 1, title: "가입인사 올립니다~ 홈피 멋지네요.", author: "넷카프", date: "1998-11-23", content: "안녕하세요."}];
+        }
+        function saveBoardData(data) { localStorage.setItem('win_archive_board', JSON.stringify(data)); }
+        function renderBoard() {
+            var posts = getBoardData();
+            var tbody = document.getElementById('board-list-body');
+            tbody.innerHTML = '';
+            for (var i = posts.length - 1; i >= 0; i--) {
+                var p = posts[i];
+                var tr = document.createElement('tr');
+                tr.innerHTML = "<td>" + p.no + "</td><td class='text-left'><a onclick='viewPost(" + p.no + ")'>" + p.title + "</a></td><td>" + p.author + "</td><td>" + p.date + "</td>";
+                tbody.appendChild(tr);
+            }
+        }
+        function writePost() {
+            var title = document.getElementById('b_title').value;
+            var author = document.getElementById('b_author').value;
+            var content = document.getElementById('b_content').value;
+            if(!title || !author || !content) { alert("빈칸을 모두 채워주세요!"); return; }
+            var posts = getBoardData();
+            var newNo = posts.length > 0 ? posts[posts.length-1].no + 1 : 1;
+            posts.push({no: newNo, title: title, author: author, date: new Date().toISOString().slice(0, 10), content: content});
+            saveBoardData(posts);
+            document.getElementById('b_title').value = ''; document.getElementById('b_author').value = ''; document.getElementById('b_content').value = '';
+            renderBoard(); showPage('sec-board');
+        }
+        function viewPost(no) {
+            var post = getBoardData().find(function(p) { return p.no === no; });
+            if(post) {
+                document.getElementById('v_title').innerText = post.title; document.getElementById('v_author').innerText = post.author;
+                document.getElementById('v_date').innerText = post.date; document.getElementById('v_content').innerText = post.content;
+                showPage('sec-board-view');
+            }
+        }
+
+        window.onload = function() { renderBoard(); }
+    </script>
+</head>
+<body>
+
+<div style="text-align:center; margin-bottom: 10px;">
+    <table border="1" style="margin: 0 auto; background-color: #000000; color: #00FF00; width: 468px; height: 60px;">
+        <tr><td style="text-align: center; cursor:pointer;"><b>[광고] 한 미르넷 초고속 ADSL 가입시 전원 마우스패드 증정!</b></td></tr>
+    </table>
+</div>
+
+<table width="100%" border="0" cellpadding="0" cellspacing="0" style="max-width: 1400px; margin: 0 auto;">
+    <tr>
+        <td width="130" valign="top" align="center">
+            <div class="channel-bar" onclick="alert('앗! 링크가 깨졌습니다.')">
+                <div class="channel-title"><div class="channel-close">×</div></div>
+                <div class="channel-content">
+                    <div class="ch-item ch-title">channel<br>guide 🔎</div>
+                    <div class="ch-item ch-eduland"><span style="color:#0000FF; font-size:10px;">Solvit</span><br>EduLand</div>
+                    <div class="ch-item ch-news21">NEWS <span style="color:red; font-size:16px;">21</span></div>
+                    <div class="ch-item ch-et"><span style="font-size:14px; font-style:italic;">ET</span>imes<br>전자신문</div>
+                    <div class="ch-item ch-chosun">朝鮮日報</div>
+                </div>
+            </div>
+        </td>
+
+        <td align="center" valign="top">
+            <table class="content-table">
+                <tr>
+                    <td colspan="2" class="header">
+                        <marquee scrollamount="3">★ 오류 최종 복구 안내 ★ 다운로드 주소를 정방향 제자리로 완벽하게 복구 및 매칭 완료했습니다!</marquee>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="sidebar">
+                        
+                        <div style="margin: 5px; margin-bottom: 15px; min-height: 85px;">
+                            
+                            <div id="login-form-area">
+                                <table border="0" cellpadding="0" cellspacing="0" style="width: 100%; font-size: 11px;">
+                                    <tr>
+                                        <td style="text-align: left; padding-bottom: 3px;"><a onclick="showPage('sec-signup')" style="color: #333; text-decoration: none; letter-spacing: -1px; font-weight: bold;">회원가입</a></td>
+                                        <td style="text-align: right; padding-bottom: 3px;"><a style="color: #333; text-decoration: none; letter-spacing: -1px;">ID/PW 찾기</a></td>
+                                    </tr>
+                                </table>
+                                <table border="0" cellpadding="0" cellspacing="0" style="width: 100%;">
+                                    <tr>
+                                        <td style="vertical-align: top;">
+                                            <input type="text" id="l_id" value="아이디" onfocus="onIdFocus(this)" onblur="onIdBlur(this)" style="width: 95px; height: 19px; margin-bottom: 2px; font-size: 11px; color: #888;">
+                                            <br>
+                                            <input type="text" id="l_pw" value="비밀번호" onfocus="onPwFocus(this)" onblur="onPwBlur(this)" style="width: 95px; height: 19px; font-size: 11px; color: #888;">
+                                        </td>
+                                        <td style="vertical-align: top; text-align: right; width: 50px;">
+                                            <input type="button" value="로그인" onclick="loginUser()" style="width: 100%; height: 40px; padding: 0;">
+                                        </td>
+                                    </tr>
+                                </table>
+                                <div style="margin-top: 5px; font-size: 11px; letter-spacing: -0.5px; display: flex; align-items: center;">
+                                    <input type="checkbox" id="keep_login" style="margin: 0 3px 0 0; width:13px; height:13px;">
+                                    <label for="keep_login">로그인 상태 유지</label>
+                                </div>
+                            </div>
+                            
+                            <div id="logged-in-area" style="display: none; text-align: center; padding: 5px;">
+                                <div style="margin-bottom: 10px; font-size: 12px; font-weight: bold;">
+                                    [ <span id="logged-in-id" style="color: #000080; font-size: 13px;"></span> ] 님<br>환영합니다!
+                                </div>
+                                <input type="button" value="로그아웃" onclick="logoutUser()" style="width: 80px; height: 25px;">
+                            </div>
+                            
+                        </div>
+                        
+                        <hr style="border: 0; border-top: 1px solid #808080; border-bottom: 1px solid #FFFFFF; margin: 10px 5px;">
+                        <p><b>[ OS 아카이브 ]</b></p>
+                        <ul>
+                            <li><a onclick="showPage('sec-archive')">순정 ISO 자료실</a></li>
+                        </ul>
+                        <br>
+                        <p><b>[ 커뮤니티 ]</b></p>
+                        <ul>
+                            <li><a onclick="showPage('sec-board')">자유게시판</a></li>
+                            <li><a onclick="alert('DB 점검 중입니다.')">방명록 (GUEST)</a></li>
+                        </ul>
+                        <br>
+                        <div style="text-align: center; padding: 5px;">
+                            <table border="1" style="background-color:#000000; color:#FF0000; font-weight:bold; width:100px; margin:0 auto;">
+                                <tr><td style="text-align:center; font-size:11px;">HIT COUNTER<br><span style="color:#00FF00;">003,462</span></td></tr>
+                            </table>
+                        </div>
+                    </td>
+                    
+                    <td style="vertical-align: top; background-color: #FFFFFF; padding: 15px;">
+                        
+                        <div id="sec-signup" class="page-section">
+                            <h3 style="margin-top: 0; color: #000080;">📝 멤버쉽 회원가입</h3>
+                            <p>윈도우 통합 다운로드 센터의 회원이 되시면 모든 자료를 자유롭게 이용하실 수 있습니다.</p>
+                            
+                            <table border="1" style="width: 450px; border-collapse: collapse; background-color: #F0F0F0;">
+                                <tr>
+                                    <td style="background-color:#E0E0E0; width:30%; font-weight:bold;">아이디</td>
+                                    <td><input type="text" id="s_id" style="width:95%;"></td>
+                                </tr>
+                                <tr>
+                                    <td style="background-color:#E0E0E0; font-weight:bold;">비밀번호</td>
+                                    <td><input type="password" id="s_pw" style="width:95%;"></td>
+                                </tr>
+                                <tr>
+                                    <td style="background-color:#E0E0E0; font-weight:bold;">비밀번호 확인</td>
+                                    <td><input type="password" id="s_pw_confirm" style="width:95%;"></td>
+                                </tr>
+                                <tr>
+                                    <td style="background-color:#E0E0E0; font-weight:bold;">이메일 주소</td>
+                                    <td><input type="text" id="s_email" style="width:95%;"></td>
+                                </tr>
+                            </table>
+                            <br>
+                            <div>
+                                <input type="button" value="회원가입 완료" onclick="registerUser()" style="padding: 5px 15px;">
+                                <input type="button" value="가입 취소" onclick="showPage('sec-archive')" style="padding: 5px 15px;">
+                            </div>
+                            <div id="signup-error" style="color: #FF0000; font-size: 11px; font-weight: bold; margin-top: 8px; height: 15px;"></div>
+                        </div>
+
+                        <div id="sec-archive" class="page-section active-section">
+                            <h3 style="margin-top: 0; color: #000080;">💿 순정 ISO 다운로드 및 시리얼 일람표</h3>
+                            <p>알맞은 버전의 링크로 정상 복구된 다운로드 목록입니다.</p>
+                            
+                            <table border="1" style="width: 100%; border-collapse: collapse;">
+                                <thead>
+                                    <tr>
+                                        <th width="15%">운영체제</th>
+                                        <th width="45%">ISO 파일 다운로드 (클릭 시 즉시 다운로드)</th>
+                                        <th width="40%">제품 키 (CD-KEY)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><b>Windows 1.0</b></td>
+                                        <td><a href="https://drive.google.com/uc?export=download&id=1UnKnMsGJvNnl39dpLwyB649603uazOb7">[즉시 다운로드] Windows 1.0 순정 파일</a></td>
+                                        <td><span class="serial-box">키 필요 없음</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><b>Windows 2.0</b></td>
+                                        <td><a href="https://drive.google.com/uc?export=download&id=1Co6XUTeftH1Dwt3yrOd1QFEG4RABMtev">[즉시 다운로드] Windows 2.0 순정 파일</a></td>
+                                        <td><span class="serial-box">키 필요 없음</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><b>Windows 95</b></td>
+                                        <td><a href="https://drive.google.com/uc?export=download&id=1-eQ4l0Kxl9CHOisSWeWt_Mx-4XT7WDGZ">[즉시 다운로드] Windows 95 순정 ISO</a></td>
+                                        <td><span class="serial-box">26895-OEM-0004854-59831</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><b>Windows 98</b></td>
+                                        <td><a href="https://drive.google.com/uc?export=download&id=1ZVco3dZNJCGXoANpbSKg98ZP1D95i7zv">[즉시 다운로드] Windows 98 순정 ISO</a></td>
+                                        <td><span class="serial-box">VPJ6P-32842-H8FG3-74W8G-V8GRY</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><b>Windows 2000</b></td>
+                                        <td><a href="https://drive.google.com/uc?export=download&id=1N9PBTmucFhKMOBh2A1ysY7yYwdAcsB4z">[즉시 다운로드] Windows 2000 순정 ISO</a></td>
+                                        <td><span class="serial-box">F6PGG-4YYDJ-3FF3T-R328P-3BXTG</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><b>Windows ME</b></td>
+                                        <td><a href="https://drive.google.com/uc?export=download&id=1KkvRn1xjlgipECZVkt3iAo6P0jEXglbK">[즉시 다운로드] Windows ME 순정 ISO</a></td>
+                                        <td><span class="serial-box">HBTD9-6P338-XT2MV-QBTTF-WPGGB</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><b>Windows XP</b></td>
+                                        <td><a href="https://drive.google.com/uc?export=download&id=1hyuWgJuVW72Jn1wPtD89rR8a1FMtF8ER">[즉시 다운로드] Windows XP 순정 ISO</a></td>
+                                        <td><span class="serial-box">H93M4-R9D77-PQT48-HKB64-9RY6Q</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><b>Windows Vista</b></td>
+                                        <td><a href="https://drive.google.com/uc?export=download&id=1-Tk7vUz4EGjSF8xNWAevyhQBoknQn89i">[즉시 다운로드] Windows Vista 순정 ISO</a></td>
+                                        <td><span class="serial-box">YFKBB-PQJJV-G996G-VWGXY-2V3X8</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><b>Windows 7</b></td>
+                                        <td><a href="https://drive.google.com/uc?export=download&id=1Yz_snQD2jOcALfI-P7-5HUayeRLIVhms">[즉시 다운로드] Windows 7 순정 ISO</a></td>
+                                        <td><span class="serial-box">준비 중</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div id="sec-board" class="page-section">
+                            <h3 style="margin-top: 0; color: #000080;">📋 자유게시판</h3>
+                            <table class="board-table">
+                                <thead><tr><th width="10%">번호</th><th width="55%">제목</th><th width="15%">글쓴이</th><th width="20%">날짜</th></tr></thead>
+                                <tbody id="board-list-body"></tbody>
+                            </table>
+                            <br>
+                            <div style="text-align: right;"><input type="button" value="글쓰기" onclick="showPage('sec-board-write')"></div>
+                        </div>
+
+                        <div id="sec-board-write" class="page-section">
+                            <h3 style="margin-top: 0; color: #000080;">✍️ 글쓰기</h3>
+                            <table style="width:100%; border:1px solid #C0C0C0;">
+                                <tr><td style="background-color:#E0E0E0; width:15%;"><b>글쓴이</b></td><td><input type="text" id="b_author" style="width:200px;"></td></tr>
+                                <tr><td style="background-color:#E0E0E0;"><b>글제목</b></td><td><input type="text" id="b_title" style="width:90%;"></td></tr>
+                                <tr><td style="background-color:#E0E0E0; vertical-align:top;"><b>내용</b></td><td><textarea id="b_content" rows="10" style="width:95%; resize:none;"></textarea></td></tr>
+                            </table>
+                            <br>
+                            <div style="text-align: center;">
+                                <input type="button" value="등록하기" onclick="writePost()">
+                                <input type="button" value="취소" onclick="showPage('sec-board')">
+                            </div>
+                        </div>
+
+                        <div id="sec-board-view" class="page-section">
+                            <h3 style="margin-top: 0; color: #000080;">📖 글보기</h3>
+                            <table style="width:100%; border:1px solid #C0C0C0; border-collapse:collapse;">
+                                <tr><td style="background-color:#E0E0E0; width:15%;"><b>제목</b></td><td id="v_title" colspan="3" style="font-weight:bold;"></td></tr>
+                                <tr><td style="background-color:#E0E0E0; width:15%;"><b>글쓴이</b></td><td id="v_author" width="35%"></td><td style="background-color:#E0E0E0; width:15%;"><b>날짜</b></td><td id="v_date" width="35%"></td></tr>
+                                <tr><td colspan="4" id="v_content" style="height:200px; vertical-align:top; padding:15px; background-color:#FAFAFA; white-space:pre-wrap;"></td></tr>
+                            </table>
+                            <br>
+                            <div style="text-align: center;"><input type="button" value="목록으로" onclick="showPage('sec-board')"></div>
+                        </div>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2" style="text-align: center; font-size: 11px; background-color: #C0C0C0; padding: 12px; border-top: 2px inset #FFFFFF;">
+                        Copyright (c) 1998-2026 Windows Archive Center. All rights reserved.<br>
+                        추천 해상도: 1024x768 / 브라우저: 넷스케이프 내비게이터 및 IE 4.0 이상
+                    </td>
+                </tr>
+            </table>
+        </td>
+
+        <td width="130" valign="top" align="center">
+            <div class="channel-bar" onclick="alert('앗! 링크가 깨졌습니다.')">
+                <div class="channel-title"><div class="channel-close">×</div></div>
+                <div class="channel-content">
+                    <div class="ch-item ch-joongang">🧭 중앙일보<br><span style="font-size:10px; font-family:'Arial';">JoongAng Ilbo</span></div>
+                    <div class="ch-item ch-sbs"><span style="color:red">■</span><span style="color:lime">■</span><span style="color:#00F">■</span> SBS<br><span style="font-size:10px;">Webvision</span></div>
+                    <div class="ch-item ch-nownuri">Nownuri ✨</div>
+                    <div class="ch-item ch-netsgo">🌐 NETSGO</div>
+                    <div class="ch-item ch-chollian">천리안<br><span style="font-size:10px; font-weight:normal; font-family:Arial;">Chollian net</span></div>
+                </div>
+            </div>
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>
